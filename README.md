@@ -23,6 +23,7 @@ ouvrir `https://p2s.run/<outil>` dans un navigateur mène à la page de l'outil,
 | Outil | Ce qu'il fait | Code source |
 |---|---|---|
 | ScreenDump | Capture d'écran qui nomme chaque fichier d'après l'application capturée | [adrien-relentless/screendump](https://github.com/adrien-relentless/screendump) |
+| Scanless | Photos de documents en PDF propre (détection, recadrage, redressement, nettoyage) | [adrien-relentless/scanless](https://github.com/adrien-relentless/scanless) |
 | iCable | L'iPhone par câble USB : envoyer des fichiers, rapatrier photos et vidéos, faire le ménage | [adrien-relentless/icable](https://github.com/adrien-relentless/icable) |
 
 ## Organisation

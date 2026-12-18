@@ -1,0 +1,23 @@
+{
+  "id": "scanless",
+  "nom": "Scanless",
+  "statut": "beta",
+  "resume": "Photos de documents en PDF propre : la page est détectée, recadrée, redressée et nettoyée.",
+  "description": "Déposez des photos de documents prises au téléphone (JPEG, PNG, HEIC, WebP…) : Scanless détecte la feuille, la recadre, corrige la perspective, blanchit le fond et exporte un PDF, en couleur, en gris ou en noir et blanc. Coins ajustables à la main, ordre des pages par glisser-déposer. Tout se passe sur la machine : aucune image n'est envoyée en ligne. Sous Windows, une fenêtre native ; sous Linux et macOS, l'interface s'ouvre dans le navigateur.",
+  "plateformes": ["windows", "linux", "macos"],
+  "admin": false,
+  "depot": "adrien-relentless/scanless",
+  "winget": {
+    "id": "PromptToShell.Scanless",
+    "publie": false,
+    "resumeEn": "Turn photos of documents into a clean PDF: page detection, cropping, perspective correction and background cleanup.",
+    "descriptionEn": "Drop phone photos of documents (JPEG, PNG, HEIC, WebP...) and Scanless detects the sheet, crops it, fixes the perspective, whitens the background and exports a color, grayscale or black and white PDF. Everything runs locally; no image leaves the computer.",
+    "tags": ["scanner", "pdf", "document", "photo", "perspective", "heic"]
+  },
+  "arguments": [
+    { "ps": "-Version 1.0.0", "sh": "--version 1.0.0", "desc": "installer une version précise" },
+    { "ps": "-NoLaunch", "sh": "--no-launch", "desc": "installer sans lancer l'outil" },
+    { "ps": "-Uninstall", "sh": "--uninstall", "desc": "désinstaller" }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}
