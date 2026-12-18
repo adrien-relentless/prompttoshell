@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Adresse affichee dans les commandes du site. Passer a "p2s.run" une fois le domaine achete et ajoute au projet Netlify.
+  P2S_HOST = "prompttoshell.netlify.app"
 
 [[headers]]
   for = "/*"
