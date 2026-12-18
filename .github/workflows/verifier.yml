@@ -24,6 +24,29 @@ jobs:
           }
           if ($bad) { exit 1 }
 
+  installation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scanless (installation, lancement, desinstallation)
+        env:
+          SCANLESS_NO_BROWSER: "1"
+        run: |
+          set -e
+          bash outils/scanless/scanless.sh --no-launch
+          "$HOME/.local/bin/scanless" > url.txt 2>&1 &
+          sleep 3
+          url="$(grep -o 'http://127.0.0.1:[0-9]*' url.txt | head -n1)"
+          echo "Interface : $url"
+          curl -fsS "$url/" | grep -q "<title>Scanless</title>"
+          curl -fsS "$url/api/info" | tee info.json; grep -q '"version":"1.0.0"' info.json
+          bash outils/scanless/scanless.sh --uninstall
+          test ! -e "$HOME/.local/bin/scanless"
+
   shell:
     runs-on: ubuntu-latest
     steps:
