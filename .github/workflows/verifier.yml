@@ -1,0 +1,37 @@
+# Verifie les scripts et la generation du site a chaque push et pull request.
+name: Verifier
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  scripts:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts PowerShell (syntaxe, ASCII, pas d'exit)
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem outils -Recurse -Filter *.ps1) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { Write-Host "::error file=$($f.FullName)::$($errors[0].Message)"; $bad++ }
+            $bytes = [IO.File]::ReadAllBytes($f.FullName)
+            if ($bytes | Where-Object { $_ -gt 127 }) { Write-Host "::error file=$($f.FullName)::caracteres non ASCII (PowerShell 5.1 les deforme)"; $bad++ }
+            if (Select-String -Path $f.FullName -Pattern '^\s*exit\b' -Quiet) { Write-Host "::error file=$($f.FullName)::'exit' fermerait la console de l'utilisateur sous iex"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: find outils -name '*.sh' -print0 | xargs -0 shellcheck
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Site
+        run: node site/build.mjs

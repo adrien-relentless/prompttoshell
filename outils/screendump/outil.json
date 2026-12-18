@@ -1,0 +1,23 @@
+{
+  "id": "screendump",
+  "nom": "ScreenDump",
+  "statut": "beta",
+  "resume": "Capture d'écran qui nomme chaque fichier d'après l'application capturée.",
+  "description": "Un outil de capture d'écran plus complet que l'Outil Capture de Windows : capture de zone, de fenêtre ou d'écran, retardateur, éditeur d'annotations, épinglage à l'écran. Chaque capture est nommée d'après l'application et la fenêtre visées, pour la retrouver facilement.",
+  "plateformes": ["windows", "linux"],
+  "admin": false,
+  "depot": "adrien-relentless/screendump",
+  "winget": {
+    "id": "PromptToShell.ScreenDump",
+    "publie": false,
+    "resumeEn": "Screenshot tool that names each file after the captured application.",
+    "descriptionEn": "Region, window and full-screen capture with delay, annotation editor and pin-to-screen. Each screenshot is named after the application and window it shows.",
+    "tags": ["screenshot", "capture", "snipping-tool", "annotation"]
+  },
+  "arguments": [
+    { "ps": "-Version 0.1.0", "sh": "--version 0.1.0", "desc": "installer une version précise" },
+    { "ps": "-NoLaunch", "sh": "--no-launch", "desc": "installer sans lancer l'outil" },
+    { "ps": "-Uninstall", "sh": "--uninstall", "desc": "désinstaller" }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "icable",
+  "nom": "iCable",
+  "statut": "beta",
+  "resume": "L'iPhone par câble USB : envoyer des fichiers, rapatrier photos et vidéos, faire le ménage dans le stockage.",
+  "description": "Branchez l'iPhone en USB : iCable envoie des fichiers vers les applis de l'iPhone (VLC, Documents…), copie la pellicule sur le PC rangée par mois sans doublons, et montre ce qui prend de la place (plus gros fichiers, doublons, applis) avec suppression sur confirmation. Rien à installer sur l'iPhone. Sous Windows, il faut les pilotes Apple (app Apple Devices ou iTunes) : le script d'installation les propose.",
+  "plateformes": ["windows", "linux", "macos"],
+  "admin": false,
+  "depot": "adrien-relentless/icable",
+  "winget": {
+    "id": "PromptToShell.iCable",
+    "publie": false,
+    "resumeEn": "Manage an iPhone over USB: send files to apps, back up photos and videos, find what fills the storage.",
+    "descriptionEn": "Send files to iPhone apps (VLC, Documents), copy the camera roll to the PC sorted by month without duplicates, and list the largest files, duplicates and apps, with deletion on confirmation. Requires Apple Devices or iTunes on Windows.",
+    "tags": ["iphone", "ios", "usb", "file-transfer", "photos", "backup"]
+  },
+  "arguments": [
+    { "ps": "-Version 1.0.0", "sh": "--version 1.0.0", "desc": "installer une version précise" },
+    { "ps": "-NoLaunch", "sh": "--no-launch", "desc": "installer sans lancer l'outil" },
+    { "ps": "-Uninstall", "sh": "--uninstall", "desc": "désinstaller" }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}

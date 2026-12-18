@@ -1,0 +1,21 @@
+{
+  "id": "modele",
+  "nom": "Modèle",
+  "statut": "brouillon",
+  "resume": "Une phrase qui dit ce que fait l'outil.",
+  "description": "Un paragraphe : ce que fait l'outil, ce qu'il modifie sur la machine, ce qu'il ne touche pas.",
+  "plateformes": ["windows", "linux", "macos"],
+  "admin": true,
+  "depot": "adrien-relentless/<depot-de-l-outil>",
+  "winget": {
+    "id": "PromptToShell.Modele",
+    "publie": false,
+    "resumeEn": "One English sentence (winget requires English metadata).",
+    "descriptionEn": "One English paragraph.",
+    "tags": ["utility"]
+  },
+  "arguments": [
+    { "ps": "-Mode Complet", "sh": "--complet", "desc": "exemple d'option" }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}
