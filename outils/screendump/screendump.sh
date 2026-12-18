@@ -80,6 +80,12 @@ Categories=Utility;Graphics;
 EOF
 
 step "ScreenDump installe. Commande : $BIN"
+if [ -n "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ] && ! command -v xprop >/dev/null 2>&1; then
+  step "Pour nommer les captures d'apres l'application : sudo apt install x11-utils (xprop, xwininfo)."
+fi
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+  step "Wayland : raccourcis globaux indisponibles, associez 'screendump capture' a une touche dans les parametres du bureau."
+fi
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) step "Ajoutez ~/.local/bin a votre PATH pour taper simplement 'screendump'." ;; esac
 
 if [ "$NO_LAUNCH" = 0 ]; then
