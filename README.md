@@ -33,7 +33,7 @@ ouvrir `https://p2s.run/<outil>` dans un navigateur mène à la page de l'outil,
 | `outils/<id>/` | `outil.json` (fiche), `<id>.ps1` (Windows), `<id>.sh` (Linux/macOS) |
 | `outils/_modele/` | Point de départ d'un nouvel outil (relance en administrateur incluse) |
 | `site/` | Générateur du site statique (Netlify : `node site/build.mjs`, publie `site/dist`) |
-| `worker/` | Cloudflare Worker de `p2s.run` : renvoie le `.ps1`, le `.sh` ou redirige vers le site selon le User-Agent |
+| `netlify/edge-functions/p2s.js` | Aiguillage : renvoie le `.ps1`, le `.sh` ou redirige vers le site selon le User-Agent (tous les domaines du site, dont `p2s.run`) |
 | `winget/` | Génération et soumission des manifestes winget |
 | `modeles-app/` | Workflow GitHub Actions à copier dans le dépôt d'une appli (compilation Windows + release) |
 
@@ -48,7 +48,7 @@ les scripts de lancement, le site et l'aiguillage.
 | curl, wget | `curl/…`, `Wget/…` | `outils/<id>/<id>.sh` |
 | Navigateur | autre | redirection vers `prompttoshell.run/outils/<id>/` |
 
-`p2s.run/<id>@1.2.0` sert le script au tag `<id>-v1.2.0` de ce dépôt (ou celui de `main` à défaut) et impose
+`p2s.run/<id>@1.2.0` sert le script au tag `<id>-v1.2.0` de ce dépôt (ou celui du site à défaut) et impose
 la version 1.2.0 de l'outil (le jeton `__P2S_VERSION__` du script est remplacé).
 
 ### Règles d'écriture des scripts

@@ -1,7 +1,0 @@
-name = "p2s"
-main = "p2s.js"
-compatibility_date = "2026-12-01"
-
-# Tant que p2s.run n'est pas achete et ajoute a Cloudflare, le worker repond sur
-# https://p2s.<sous-domaine>.workers.dev. Ensuite, decommenter :
-# routes = [{ pattern = "p2s.run", custom_domain = true }]

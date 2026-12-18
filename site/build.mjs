@@ -121,9 +121,13 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "ia"), { recursive: true });
 writeFileSync(join(OUT, "index.html"), index);
 writeFileSync(join(OUT, "ia", "index.html"), ia);
+mkdirSync(join(OUT, "s"), { recursive: true });
 for (const o of outils) {
   mkdirSync(join(OUT, "outils", o.id), { recursive: true });
   writeFileSync(join(OUT, "outils", o.id, "index.html"), toolPage(o));
+  // Scripts bruts, servis par l'Edge Function netlify/edge-functions/p2s.js
+  if (o.ps1) writeFileSync(join(OUT, "s", `${o.id}.ps1`), o.ps1);
+  if (o.sh) writeFileSync(join(OUT, "s", `${o.id}.sh`), o.sh);
 }
 for (const f of ["style.css", "app.js"]) copyFileSync(join(ROOT, "site", "static", f), join(OUT, f));
 writeFileSync(join(OUT, "outils.json"), JSON.stringify(outils.map(({ ps1, sh, ...o }) => o), null, 2));
