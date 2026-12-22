@@ -1,0 +1,23 @@
+{
+  "id": "clearsweep",
+  "nom": "ClearSweep",
+  "statut": "beta",
+  "resume": "Nettoyage de Windows : fichiers temporaires, caches, traces de navigation, programmes au démarrage.",
+  "description": "ClearSweep analyse le PC et montre ce qui peut être supprimé : fichiers temporaires, corbeille, caches des navigateurs et des applications, cookies, historique. Les sites à conserver gardent leurs cookies. Il désactive aussi des programmes au démarrage, fige les applications inutilisées et met à jour les logiciels avec winget. Les suppressions sont définitives, sans passer par la corbeille : chaque nettoyage manuel est précédé d'une analyse et d'une confirmation. Le nettoyage automatique, sans confirmation, est désactivé au départ. Certaines lignes demandent de relancer l'outil en administrateur.",
+  "plateformes": ["windows"],
+  "admin": false,
+  "depot": "adrien-relentless/clearsweep",
+  "winget": {
+    "id": "PromptToShell.ClearSweep",
+    "publie": false,
+    "resumeEn": "Windows cleaner: temporary files, caches, browsing traces and startup programs.",
+    "descriptionEn": "Scans the PC and shows what can be removed: temporary files, recycle bin, browser and app caches, cookies and history, with a list of sites whose cookies are kept. Also disables startup programs, suspends unused apps and updates software through winget. Deletions are permanent; every manual cleanup requires a scan and a confirmation.",
+    "tags": ["cleaner", "cache", "cookies", "disk-space", "privacy", "startup"]
+  },
+  "arguments": [
+    { "ps": "-Version 1.1.0", "desc": "installer une version précise" },
+    { "ps": "-NoLaunch", "desc": "installer sans lancer l'outil" },
+    { "ps": "-Uninstall", "desc": "désinstaller" }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}
