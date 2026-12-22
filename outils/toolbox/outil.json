@@ -1,0 +1,39 @@
+{
+  "id": "toolbox",
+  "nom": "ToolBox",
+  "statut": "beta",
+  "resume": "Une icône près de l'horloge qui ouvre un menu avec vos outils PromptToShell, les installe au premier clic et les lance.",
+  "description": "ToolBox ajoute une icône dans la zone de notification de Windows. Un clic ouvre la liste des outils ; un clic sur un outil le lance, après l'avoir installé en ligne s'il est absent du PC. La liste se modifie dans un fichier texte et peut contenir vos propres programmes. Le lancement au démarrage de Windows est désactivé au départ.",
+  "plateformes": [
+    "windows"
+  ],
+  "admin": false,
+  "depot": "adrien-relentless/toolbox",
+  "winget": {
+    "id": "PromptToShell.ToolBox",
+    "publie": false,
+    "resumeEn": "Tray menu that installs and launches PromptToShell tools.",
+    "descriptionEn": "Adds a notification area icon whose menu lists your tools and launches them. PromptToShell tools are installed online on first use. The list is a text file and can include your own programs.",
+    "tags": [
+      "launcher",
+      "tray",
+      "menu",
+      "tools"
+    ]
+  },
+  "arguments": [
+    {
+      "ps": "-Version 0.1.0",
+      "desc": "installer une version précise"
+    },
+    {
+      "ps": "-NoLaunch",
+      "desc": "installer sans lancer l'outil"
+    },
+    {
+      "ps": "-Uninstall",
+      "desc": "désinstaller"
+    }
+  ],
+  "ia": "Code, scripts d'installation et documentation générés par IA (Claude, d'Anthropic, via Claude Code) à partir des demandes de l'auteur."
+}
